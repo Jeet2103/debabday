@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(270deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);
+background-size:800% 800%;
+animation:bg 15s ease infinite;
+overflow:hidden;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ---------------- GIFT SCREEN ---------------- */
+
+#giftScreen{
+display:flex;
+flex-direction:column;
+align-items:center;
+cursor:pointer;
+}
+
+/* Floating animation */
+
+@keyframes float{
+0%{transform:translateY(0px)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0px)}
+}
+
+/* Gift box */
+
+.gift{
+width:180px;
+height:180px;
+background:linear-gradient(45deg,#ff4b6e,#ff7aa2);
+border-radius:12px;
+position:relative;
+animation:float 3s ease-in-out infinite;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.gift:before{
+content:"";
+position:absolute;
+width:180px;
+height:45px;
+background:linear-gradient(45deg,#ff6f91,#ff9bb3);
+top:-45px;
+left:0;
+border-radius:8px;
+transition:0.6s;
+}
+
+.ribbon{
+position:absolute;
+width:30px;
+height:180px;
+background:white;
+left:50%;
+transform:translateX(-50%);
+}
+
+.ribbon:before{
+content:"";
+position:absolute;
+width:180px;
+height:30px;
+background:white;
+top:75px;
+left:-75px;
+}
+
+.openText{
+margin-top:25px;
+font-size:22px;
+letter-spacing:1px;
+}
+
+/* ---------------- BIRTHDAY PAGE ---------------- */
+
+#birthdayPage{
+display:none;
+width:720px;
+max-width:92%;
+padding:40px;
+border-radius:20px;
+text-align:center;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:52px;
+margin-bottom:20px;
+}
+
+.name{
+font-size:32px;
+font-weight:600;
+height:40px;
+margin-bottom:20px;
+}
+
+.message{
+font-size:18px;
+line-height:1.6;
+}
+
+.from{
+margin-top:25px;
+font-size:20px;
+font-style:italic;
+}
+
+/* ---------------- BALLOONS ---------------- */
+
+.balloon{
+position:absolute;
+bottom:-150px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:balloonFloat 10s linear infinite;
+}
+
+.balloon:after{
+content:"";
+position:absolute;
+width:2px;
+height:60px;
+background:white;
+top:80px;
+left:50%;
+}
+
+@keyframes balloonFloat{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+/* ---------------- CONFETTI ---------------- */
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+top:-10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+
+/* ---------------- FIREWORK ---------------- */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(15);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Gift screen -->
+
+<div id="giftScreen" onclick="openGift()">
+
+<div class="gift">
+<div class="ribbon"></div>
+</div>
+
+<div class="openText">🎁 Click to Open the Gift 🎁</div>
+
+</div>
+
+<!-- Birthday page -->
+
+<div id="birthdayPage">
+
+<h1>Happy 22nd Birthday 🎉</h1>
+
+<div class="name" id="name"></div>
+
+<p class="message">
+Ajker dinei tui nengtu hoye ei prithibi te ese chili r esei sobar theke ador pete suru korechili and ekhono peye jacchis.
+Wish kori sarajibon tuio sobaike evabei valobasis and sobar theke valobasa pas evabei.
+22 year er ekta dumra baccha hoye geli dekhte dekhte ........
+</p>
+
+<div class="from">
+From your Bublu shona ❤️
+</div>
+
+</div>
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9b5b7c7d76.mp3?filename=happy-birthday-to-you-112194.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* OPEN GIFT */
+
+function openGift(){
+
+document.getElementById("giftScreen").style.display="none";
+document.getElementById("birthdayPage").style.display="block";
+
+document.getElementById("music").play();
+
+confettiExplosion();
+
+}
+
+/* NAME ROTATION */
+
+const names=[
+"HABA GOBA DEBA",
+"DEBA BABU",
+"DEBADITYA GHOSH",
+"DEBA BABA"
+];
+
+let index=0;
+
+function changeName(){
+document.getElementById("name").innerText=names[index];
+index++;
+if(index>=names.length) index=0;
+}
+
+setInterval(changeName,2500);
+
+/* BALLOONS */
+
+function createBalloon(){
+
+const balloon=document.createElement("div");
+
+balloon.className="balloon";
+
+balloon.style.left=Math.random()*100+"vw";
+balloon.style.background=`hsl(${Math.random()*360},70%,60%)`;
+balloon.style.animationDuration=6+Math.random()*5+"s";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>balloon.remove(),10000);
+
+}
+
+setInterval(createBalloon,700);
+
+/* CONFETTI */
+
+function confettiExplosion(){
+
+for(let i=0;i<120;i++){
+
+const conf=document.createElement("div");
+
+conf.className="confetti";
+
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=`hsl(${Math.random()*360},80%,60%)`;
+conf.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>conf.remove(),5000);
+
+}
+
+}
+
+/* FIREWORKS */
+
+function firework(){
+
+const f=document.createElement("div");
+
+f.className="firework";
+
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*60+"vh";
+f.style.background=`hsl(${Math.random()*360},80%,60%)`;
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),1000);
+
+}
+
+setInterval(firework,600);
+
+</script>
+
+</body>
+</html>
